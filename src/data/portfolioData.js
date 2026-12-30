@@ -132,7 +132,7 @@ export const SOCIAL_PROJECTS = {
     ],
     myWork:
       'Content creation and promotional Reels for a multi-category online store.',
-    reelImage: '/images/shopwithritzy-reel.jpg',
+    reelVideo: '/videos/video1.mp4',
   },
 };
 

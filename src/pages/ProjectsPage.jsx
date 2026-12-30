@@ -269,8 +269,12 @@ export function ProjectsPage() {
           <div className="flex justify-center">
             <div className="phone-frame w-full max-w-[330px] sm:max-w-[356px] flex flex-col">
               <div className="relative w-full aspect-[9/14.8] bg-black overflow-hidden">
-                <img
-                  src={shop.reelImage}
+                <video
+                  src={shop.reelVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
                   alt="ShopwithRitzy vintage rotary telephone promotional Reel"
                   className="w-full h-full object-cover object-center"
                 />

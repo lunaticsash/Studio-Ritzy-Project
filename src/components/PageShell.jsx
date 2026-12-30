@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
 import { StudioRitzyLogo } from './BrandMark';
+import { LoadingScreen } from './LoadingScreen';
 
 export function PageShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,6 +23,7 @@ export function PageShell({ children }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-ritzy-cream text-black relative overflow-x-clip">
+      <LoadingScreen />
       {/* Unobtrusive navigation toggle — keeps top of every page true to reference screenshots */}
       <button
         type="button"

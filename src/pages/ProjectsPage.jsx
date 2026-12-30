@@ -1,4 +1,5 @@
 import { Home, Search, PlusSquare, Clapperboard, User } from 'lucide-react';
+import { useHashScroll } from '../hooks/useHashScroll';
 import {
   ACADEMIC_DATA,
   SHOWCASE_LINKS,
@@ -49,6 +50,7 @@ function LaptopMockup({ src, alt }) {
 export function ProjectsPage() {
   const { lume, maison, shop } = SOCIAL_PROJECTS;
   const { presentations, documents, resume, portfolios } = ACADEMIC_DATA;
+  useHashScroll();
 
   return (
     <div className="w-full bg-ritzy-cream">
@@ -61,7 +63,7 @@ export function ProjectsPage() {
       <RomanDivider numeral="I." />
 
       {/* 1) Lumé Skincare */}
-      <section className="w-full bg-ritzy-lume py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px]">
+      <section className="w-full bg-ritzy-lume py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px]" id="posts-carousels">
         <div className="max-w-[1280px] mx-auto">
           {/* Section Title Row */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -157,7 +159,7 @@ export function ProjectsPage() {
       </section>
 
       {/* 2) Maison Fleur - Fashion Brand */}
-      <section className="w-full bg-ritzy-maison py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px] text-white">
+      <section className="w-full bg-ritzy-maison py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px] text-white" id="campaign-designs">
         <div className="max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-10 items-start">
             {/* Left Copy Column */}
@@ -214,8 +216,9 @@ export function ProjectsPage() {
               />
               <img
                 src={maison.images.story}
+                id="stories"
                 alt="Maison Fleur Leather Burgundy Corset Top Instagram Story"
-                className="w-full max-w-[330px] rounded-2xl sm:max-w-none sm:w-[255px] md:w-[285px] lg:w-[310px] h-auto object-contain shrink-0 block sm:mt-[56px] lg:mt-[68px]"
+                className="w-full max-w-[330px] rounded-2xl sm:max-w-none sm:w-[255px] md:w-[285px] lg:w-[310px] h-auto object-contain shrink-0 block sm:mt-[56px] lg:mt-[68px] scroll-mt-6"
               />
             </div>
           </div>
@@ -223,7 +226,7 @@ export function ProjectsPage() {
       </section>
 
       {/* 3) ShopwithRitzy - Personal Brand */}
-      <section className="w-full bg-ritzy-shop py-12 sm:py-16 md:py-[72px] px-5 sm:px-10 md:px-[56px]">
+      <section className="w-full bg-ritzy-shop py-12 sm:py-16 md:py-[72px] px-5 sm:px-10 md:px-[56px]" id="reels">
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_380px] gap-10 lg:gap-12 items-center">
           {/* Left Copy Column */}
           <div className="space-y-6 text-ritzy-burgundy font-sans text-[1.04rem] sm:text-[1.2rem] leading-[1.45]">
@@ -319,7 +322,7 @@ export function ProjectsPage() {
           </section>
 
           {/* 1) Presentation */}
-          <section>
+          <section id="presentations" className="scroll-mt-6">
             <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
               {presentations.title}
             </h3>
@@ -392,7 +395,7 @@ export function ProjectsPage() {
           </section>
 
           {/* 2) Documents & Reports */}
-          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)] gap-8 items-center">
+          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)] gap-8 items-center scroll-mt-6" id="documents-reports">
             <div>
               <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
                 {documents.title}
@@ -411,7 +414,7 @@ export function ProjectsPage() {
           </section>
 
           {/* 3) Resume & CV */}
-          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,1fr)] gap-10 lg:gap-12 items-start">
+          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,1fr)] gap-10 lg:gap-12 items-start scroll-mt-6" id="resume-cv">
             <div className="space-y-8">
               <div>
                 <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
@@ -459,7 +462,7 @@ export function ProjectsPage() {
           </section>
 
           {/* 4) Personal & Professional Portfolios */}
-          <section>
+          <section id="portfolios" className="scroll-mt-6">
             <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
               {portfolios.title}
             </h3>

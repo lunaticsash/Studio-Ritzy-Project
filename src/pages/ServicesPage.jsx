@@ -3,6 +3,22 @@ import { OurServicesHeading } from '../components/BrandMark';
 import { InstagramOutlineIcon, LaptopOutlineIcon } from '../components/Icons';
 import { PillButton } from '../components/PillButton';
 
+const PILL_TARGETS = [
+  [/carousel/i, 'posts-carousels'],
+  [/campaign/i, 'campaign-designs'],
+  [/reel/i, 'reels'],
+  [/stor(y|ies)/i, 'stories'],
+  [/presentation|ppt/i, 'presentations'],
+  [/word|document/i, 'documents-reports'],
+  [/portfolio/i, 'portfolios'],
+  [/cv|resume/i, 'resume-cv'],
+];
+
+function getProjectLink(label) {
+  const match = PILL_TARGETS.find(([pattern]) => pattern.test(label));
+  return match ? `/projects#${match[1]}` : '/projects';
+}
+
 export function ServicesPage() {
   return (
     <section className="w-full min-h-[calc(100vh-64px)] bg-ritzy-cream flex flex-col justify-center py-14 sm:py-16 md:py-[80px] px-5 sm:px-9">
@@ -63,7 +79,7 @@ export function ServicesPage() {
                   <PillButton
                     key={pill}
                     variant="outline"
-                    to="/projects"
+                    to={getProjectLink(pill)}
                     className="!border-[2.5px] !px-5 sm:!px-7 !py-3 sm:!py-[18px] !text-[1rem] sm:!text-[1.3rem] md:!text-[1.4rem]"
                   >
                     {pill}

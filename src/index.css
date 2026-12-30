@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ritzy-cream: #fffbf7;
+  --ritzy-burgundy: #ac2b55;
+  --ritzy-blue: #dfecff;
+  --ritzy-border: #b1d1ff;
+  --ritzy-lume: #f3eaea;
+  --ritzy-maison: #a36171;
+  --ritzy-shop: #eed0dc;
+  --ritzy-muted: #a1a1a1;
+}
+
+@layer base {
+  html {
+    background-color: var(--ritzy-cream);
+    color: #000000;
+    font-family: 'Glacial Indifference', 'Jost', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ritzy-cream);
+    overflow-x: hidden;
+  }
+}
+
+/* Matches TimesNRMTPro-Cond / SymphonyPro pairing from the original references */
+.wordmark-condensed {
+  font-family: 'Tinos', 'Times New Roman', Times, serif;
+  display: inline-block;
+  transform: scaleX(0.86);
+  transform-origin: left center;
+  margin-right: -0.35em;
+}
+
+.wordmark-condensed-plain {
+  font-family: 'Tinos', 'Times New Roman', Times, serif;
+  letter-spacing: -0.02em;
+}
+
+/* Curved arc text for PROJECT SHOWCASE header */
+.showcase-arc-svg {
+  overflow: visible;
+}
+
+/* Slight arch portrait mask matching Home/About screenshot */
+.arch-portrait {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+/* Smooth crisp pill interaction without distracting effects */
+.ritzy-pill {
+  transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.ritzy-pill:hover {
+  opacity: 0.88;
+}
+
+.ritzy-pill:active {
+  transform: scale(0.98);
+}
+
+/* Phone frame subtle realism for ShopwithRitzy reel mockup */
+.phone-frame {
+  border: 10px solid #0b0b0b;
+  border-radius: 40px;
+  background-color: #ffffff;
+  overflow: hidden;
+}

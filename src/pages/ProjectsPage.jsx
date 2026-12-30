@@ -159,9 +159,9 @@ export function ProjectsPage() {
       {/* 2) Maison Fleur - Fashion Brand */}
       <section className="w-full bg-ritzy-maison py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px] text-white">
         <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.42fr)_minmax(240px,1fr)_minmax(210px,0.9fr)] gap-8 lg:gap-7 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-10 items-start">
             {/* Left Copy Column */}
-            <div className="space-y-6 font-sans text-[1.02rem] sm:text-[1.18rem] leading-[1.45]">
+            <div className="space-y-6 font-sans text-[1.02rem] sm:text-[1.18rem] leading-[1.45] lg:pt-4">
               <h3 className="font-display font-bold text-white text-[1.6rem] sm:text-[1.92rem] md:text-[2.02rem] lg:whitespace-nowrap leading-tight">
                 {maison.number}
               </h3>
@@ -205,21 +205,17 @@ export function ProjectsPage() {
               </p>
             </div>
 
-            {/* Middle Post Image */}
-            <div className="flex justify-center">
+            {/* Right Staggered Post & Story Pair */}
+            <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center lg:justify-end gap-6 sm:gap-5 md:gap-7 shrink-0">
               <img
                 src={maison.images.post}
                 alt="Maison Fleur The Statement Edit Instagram post"
-                className="w-full max-w-[355px] h-auto object-contain"
+                className="w-full max-w-[330px] sm:max-w-none sm:w-[270px] md:w-[300px] lg:w-[325px] h-auto object-contain shrink-0 block"
               />
-            </div>
-
-            {/* Right Story Image */}
-            <div className="flex justify-center">
               <img
                 src={maison.images.story}
                 alt="Maison Fleur Leather Burgundy Corset Top Instagram Story"
-                className="w-full max-w-[330px] h-auto object-contain rounded-[14px]"
+                className="w-full max-w-[330px] rounded-2xl sm:max-w-none sm:w-[255px] md:w-[285px] lg:w-[310px] h-auto object-contain shrink-0 block sm:mt-[56px] lg:mt-[68px]"
               />
             </div>
           </div>
@@ -259,7 +255,7 @@ export function ProjectsPage() {
             </p>
 
             <div className="pt-4">
-              <PillButton href={SHOWCASE_LINKS.shopReels} variant="shop" arrow size="lg">
+              <PillButton href={SHOWCASE_LINKS.shopReels} variant="white" arrow size="lg">
                 View More Reels
               </PillButton>
             </div>

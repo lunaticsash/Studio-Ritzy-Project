@@ -1,23 +1,32 @@
+const TIMES_CONDENSED_BASE = {
+  fontFamily:
+    '"Times New Roman MT Condensed", "TimesNRMTPro-Cond", "Times Condensed", "Tinos", "Times New Roman", serif',
+  display: 'inline-block',
+  transform: 'scaleX(0.8)',
+  transformOrigin: 'left center',
+  letterSpacing: '-0.015em',
+};
+
 export function StudioRitzyLogo({ size = 'hero', className = '' }) {
   const sizes = {
     hero: {
       script: 'text-[5.2rem] sm:text-[9.2rem] md:text-[11.2rem]',
       serif: 'text-[3.1rem] sm:text-[5.5rem] md:text-[6.8rem]',
-      gap: 'ml-3 sm:ml-6 md:ml-8',
-      sShift: 'mr-[0.02em]',
+      gap: 'ml-2 sm:ml-4 md:ml-5',
+      sShift: 'mr-[0.01em]',
       rShift: 'mr-[0.01em]',
     },
     footer: {
       script: 'text-[3.2rem] sm:text-[4.6rem] md:text-[5.4rem]',
       serif: 'text-[1.95rem] sm:text-[2.85rem] md:text-[3.25rem]',
-      gap: 'ml-2 sm:ml-3',
-      sShift: 'mr-[0.02em]',
+      gap: 'ml-1.5 sm:ml-2.5',
+      sShift: 'mr-[0.01em]',
       rShift: 'mr-[0.01em]',
     },
     nav: {
       script: 'text-[2.3rem]',
       serif: 'text-[1.45rem]',
-      gap: 'ml-1.5',
+      gap: 'ml-1',
       sShift: 'mr-[0.01em]',
       rShift: 'mr-[0.01em]',
     },
@@ -29,16 +38,28 @@ export function StudioRitzyLogo({ size = 'hero', className = '' }) {
       className={`inline-flex items-baseline justify-center leading-none text-ritzy-burgundy select-none whitespace-nowrap ${className}`}
       aria-label="Studio Ritzy"
     >
-      <span className={`font-script font-normal leading-[0.72] ${s.script} ${s.sShift}`}>
+      <span
+        className={`font-normal leading-[0.72] ${s.script} ${s.sShift}`}
+        style={{ fontFamily: '"Imperial Script", cursive' }}
+      >
         S
       </span>
-      <span className={`wordmark-condensed-plain font-normal ${s.serif}`}>
+      <span
+        className={`font-normal ${s.serif}`}
+        style={{ ...TIMES_CONDENSED_BASE, marginRight: '-0.38em' }}
+      >
         tudio
       </span>
-      <span className={`font-script font-normal leading-[0.72] ${s.gap} ${s.script} ${s.rShift}`}>
+      <span
+        className={`font-normal leading-[0.72] ${s.gap} ${s.script} ${s.rShift}`}
+        style={{ fontFamily: '"Imperial Script", cursive' }}
+      >
         R
       </span>
-      <span className={`wordmark-condensed-plain font-normal ${s.serif}`}>
+      <span
+        className={`font-normal ${s.serif}`}
+        style={{ ...TIMES_CONDENSED_BASE, marginRight: '-0.28em' }}
+      >
         itzy
       </span>
     </span>
@@ -51,16 +72,24 @@ export function OurServicesHeading({ className = '' }) {
       className={`inline-flex items-baseline justify-center leading-none text-ritzy-burgundy select-none whitespace-nowrap ${className}`}
       aria-label="Our Services"
     >
-      <span className="font-script font-normal leading-[0.72] text-[4.1rem] sm:text-[6.4rem] md:text-[7.4rem] mr-[0.04em]">
+      <span className="font-symphony font-normal leading-[0.72] text-[4.1rem] sm:text-[6.4rem] md:text-[7.4rem] mr-[0.03em]" 
+      style={{ fontFamily: '"Imperial Script", cursive' }}>
         O
       </span>
-      <span className="wordmark-condensed-plain font-normal italic tracking-[0.03em] text-[1.9rem] sm:text-[2.9rem] md:text-[3.3rem] uppercase">
+      <span
+        className="font-normal italic tracking-[0.02em] text-[1.9rem] sm:text-[2.9rem] md:text-[3.3rem] uppercase"
+        style={{ ...TIMES_CONDENSED_BASE, marginRight: '-0.24em' }}
+      >
         UR
       </span>
-      <span className="font-script font-normal leading-[0.72] text-[4.1rem] sm:text-[6.4rem] md:text-[7.4rem] ml-2.5 sm:ml-4 mr-[0.03em]">
+      <span className="font-symphony font-normal leading-[0.72] text-[4.1rem] sm:text-[6.4rem] md:text-[7.4rem] ml-2.5 sm:ml-4 mr-[0.02em]" 
+      style={{ fontFamily: '"Imperial Script", cursive' }}>
         S
       </span>
-      <span className="wordmark-condensed-plain font-normal italic tracking-[0.03em] text-[1.9rem] sm:text-[2.9rem] md:text-[3.3rem] uppercase">
+      <span
+        className="font-normal italic tracking-[0.02em] text-[1.9rem] sm:text-[2.9rem] md:text-[3.3rem] uppercase"
+        style={{ ...TIMES_CONDENSED_BASE, marginRight: '-0.72em' }}
+      >
         ERVICES
       </span>
     </h1>
@@ -73,10 +102,13 @@ export function CalligraphicSectionHeading({ initial, rest, className = '' }) {
       className={`leading-tight text-black min-w-0 ${className}`}
       aria-label={`${initial}${rest}`}
     >
-      <span className="font-script font-normal leading-[0.65] text-[3.4rem] sm:text-[5rem] md:text-[5.7rem] mr-[0.02em] inline-block align-baseline">
+      <span className="font-symphony font-normal leading-[0.65] text-[3.4rem] sm:text-[5rem] md:text-[10.7rem] mr-[0.02em] inline-block align-baseline" style={{ fontFamily: '"Imperial Script", cursive'}}>
         {initial}
       </span>
-      <span className="wordmark-condensed-plain font-normal uppercase tracking-[0.015em] text-[1.35rem] sm:text-[2.05rem] md:text-[2.45rem] align-baseline">
+      <span
+        className="font-normal uppercase tracking-[0.015em] text-[1.35rem] sm:text-[2.05rem] md:text-[2.45rem] align-baseline"
+        style={TIMES_CONDENSED_BASE}
+      >
         {rest}
       </span>
     </h2>

@@ -5,7 +5,7 @@ const VARIANT_CLASSES = {
   pastel: 'bg-ritzy-blue border-[1.75px] border-ritzy-burgundy text-ritzy-burgundy',
   outline: 'bg-ritzy-cream border-[1.75px] border-ritzy-burgundy text-ritzy-burgundy',
   solid: 'bg-ritzy-burgundy border-[1.75px] border-ritzy-burgundy text-white',
-  white: 'bg-white border-[1.5px] border-white text-ritzy-burgundy',
+  white: 'bg-white border-[1.75px] border-ritzy-burgundy text-ritzy-burgundy',
   blush: 'bg-ritzy-lume border-[1.75px] border-ritzy-burgundy text-ritzy-burgundy',
   shop: 'bg-ritzy-shop border-[1.75px] border-ritzy-burgundy text-ritzy-burgundy',
   maisonBlue: 'bg-ritzy-blue border-[1.5px] border-ritzy-blue text-ritzy-burgundy',

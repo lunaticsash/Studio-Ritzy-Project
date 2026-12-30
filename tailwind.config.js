@@ -16,6 +16,7 @@ export default {
         },
       },
       fontFamily: {
+        symphony: ['"Symphony Pro"', '"Symphony"', '"Imperial Script"', '"Pinyon Script"', 'cursive'],
         script: ['"Pinyon Script"', 'cursive'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         times: ['"Tinos"', '"Times New Roman"', 'Times', 'serif'],

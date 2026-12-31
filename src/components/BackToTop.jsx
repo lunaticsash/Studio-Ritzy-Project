@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
-import './effects.css';
+import './Effects.css';
 
 export function BackToTop() {
   const [show, setShow] = useState(false);

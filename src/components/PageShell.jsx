@@ -8,8 +8,8 @@ import { Footer } from "./Footer";
 import { ProjectsLoader } from "./ProjectsLoader";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useProjectsPreload } from "../hooks/useProjectsPreload";
-import { CursorTrail } from './CursorTrail';
-import { BackToTop } from './BackToTop';
+import { CursorTrail } from "./CursorTrail";
+import { BackToTop } from "./BackToTop";
 
 export function PageShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,11 +37,13 @@ export function PageShell({ children }) {
     <div
       className={`w-full py-5 print:hidden ${
         isProjects ? "bg-ritzy-lume" : "bg-ritzy-cream border-ritzy-blue"
-      } ${isHome ? "border-t px-4" : isProjects ? "pl-3 pr-14 sm:px-14" : "border-b px-14"}`}
+      } ${isHome ? "border-t px-3" : "pl-3 pr-14 sm:px-14"} ${
+        !isHome && !isProjects ? "border-b" : ""
+      }`}
     >
       <nav
         aria-label="Page navigation"
-        className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+        className="max-w-[1280px] mx-auto flex flex-nowrap items-center justify-center gap-x-3 sm:gap-x-8"
       >
         {NAV_LINKS.map((link) => {
           const active = pathname === link.to;
@@ -49,7 +51,7 @@ export function PageShell({ children }) {
             <Link
               key={link.to}
               to={link.to}
-              className={`font-sans text-[0.78rem] sm:text-[0.84rem] tracking-[0.16em] uppercase transition-colors ${
+              className={`font-sans whitespace-nowrap text-[0.72rem] sm:text-[0.84rem] tracking-[0.1em] sm:tracking-[0.16em] uppercase transition-colors ${
                 active
                   ? "text-ritzy-burgundy font-bold underline underline-offset-4 decoration-ritzy-border decoration-2"
                   : "text-ritzy-burgundy/75 hover:text-ritzy-burgundy"

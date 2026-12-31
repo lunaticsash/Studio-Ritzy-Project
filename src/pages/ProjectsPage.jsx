@@ -1,14 +1,16 @@
-import { Home, Search, PlusSquare, Clapperboard, User } from 'lucide-react';
-import { useHashScroll } from '../hooks/useHashScroll';
+import { Home, Search, PlusSquare, Clapperboard, User } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
+import { useState } from "react";
+import { useHashScroll } from "../hooks/useHashScroll";
 import {
   ACADEMIC_DATA,
   SHOWCASE_LINKS,
   SOCIAL_PROJECTS,
-} from '../data/portfolioData';
+} from "../data/portfolioData";
 import {
   CalligraphicSectionHeading,
   ShowcaseArcTitle,
-} from '../components/BrandMark';
+} from "../components/BrandMark";
 import {
   InfoOutlineIcon,
   InstagramOutlineIcon,
@@ -16,8 +18,8 @@ import {
   LayersSolidIcon,
   PaletteSolidIcon,
   ResumeBadgeIcon,
-} from '../components/Icons';
-import { PillButton } from '../components/PillButton';
+} from "../components/Icons";
+import { PillButton } from "../components/PillButton";
 
 function RomanDivider({ numeral }) {
   return (
@@ -36,7 +38,11 @@ function LaptopMockup({ src, alt }) {
       <div className="w-[92%] bg-[#1a1a1a] rounded-t-[14px] pt-[12px] px-[10px] pb-[10px] border border-[#333333]">
         <div className="w-1.5 h-1.5 rounded-full bg-[#444444] mx-auto mb-[6px]" />
         <div className="w-full aspect-[16/9.6] bg-white overflow-hidden">
-          <img src={src} alt={alt} className="w-full h-full object-cover object-top" />
+          <img
+            src={src}
+            alt={alt}
+            className="w-full h-full object-cover object-top"
+          />
         </div>
       </div>
       {/* Laptop base */}
@@ -50,6 +56,7 @@ function LaptopMockup({ src, alt }) {
 export function ProjectsPage() {
   const { lume, maison, shop } = SOCIAL_PROJECTS;
   const { presentations, documents, resume, portfolios } = ACADEMIC_DATA;
+  const [isMuted, setIsMuted] = useState(true);
   useHashScroll();
 
   return (
@@ -63,7 +70,10 @@ export function ProjectsPage() {
       <RomanDivider numeral="I." />
 
       {/* 1) Lumé Skincare */}
-      <section className="w-full bg-ritzy-lume py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px]" id="posts-carousels">
+      <section
+        className="w-full bg-ritzy-lume py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px]"
+        id="posts-carousels"
+      >
         <div className="max-w-[1280px] mx-auto">
           {/* Section Title Row */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
@@ -119,10 +129,18 @@ export function ProjectsPage() {
               </div>
 
               <div className="pt-3 flex flex-wrap gap-4">
-                <PillButton href={SHOWCASE_LINKS.lumeMore} variant="pastel" arrow>
+                <PillButton
+                  href={SHOWCASE_LINKS.lumeMore}
+                  variant="pastel"
+                  arrow
+                >
                   View More
                 </PillButton>
-                <PillButton href={SHOWCASE_LINKS.lumeCanva} variant="blush" arrow>
+                <PillButton
+                  href={SHOWCASE_LINKS.lumeCanva}
+                  variant="blush"
+                  arrow
+                >
                   Canva Designs
                 </PillButton>
               </div>
@@ -159,12 +177,15 @@ export function ProjectsPage() {
       </section>
 
       {/* 2) Maison Fleur - Fashion Brand */}
-      <section className="w-full bg-ritzy-maison py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px] text-white" id="campaign-designs">
+      <section
+        className="w-full bg-ritzy-maison py-12 sm:py-16 md:py-[68px] px-5 sm:px-10 md:px-[56px] text-white"
+        id="campaign-designs"
+      >
         <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-10 items-start">
+          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 xl:gap-12 items-start">
             {/* Left Copy Column */}
-            <div className="space-y-6 font-sans text-[1.02rem] sm:text-[1.18rem] leading-[1.45] lg:pt-4">
-              <h3 className="font-display font-bold text-white text-[1.6rem] sm:text-[1.92rem] md:text-[2.02rem] lg:whitespace-nowrap leading-tight">
+            <div className="min-w-0 space-y-6 font-sans text-[1rem] sm:text-[1.12rem] leading-[1.5] xl:pt-4">
+              <h3 className="font-display font-bold text-white text-[1.5rem] sm:text-[1.8rem] md:text-[1.95rem] leading-tight break-words">
                 {maison.number}
               </h3>
 
@@ -194,10 +215,19 @@ export function ProjectsPage() {
               </div>
 
               <div className="pt-2 flex flex-wrap gap-4">
-                <PillButton href={SHOWCASE_LINKS.maisonMore} variant="maisonBlue" arrow>
+                <PillButton
+                  href={SHOWCASE_LINKS.maisonMore}
+                  variant="maisonBlue"
+                  arrow
+                >
                   View More
                 </PillButton>
-                <PillButton href={SHOWCASE_LINKS.maisonCanva} variant="white" arrow>
+
+                <PillButton
+                  href={SHOWCASE_LINKS.maisonCanva}
+                  variant="white"
+                  arrow
+                >
                   Canva Designs
                 </PillButton>
               </div>
@@ -208,17 +238,18 @@ export function ProjectsPage() {
             </div>
 
             {/* Right Staggered Post & Story Pair */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center lg:justify-end gap-6 sm:gap-5 md:gap-7 shrink-0">
+            <div className="min-w-0 w-full flex flex-col sm:flex-row items-center sm:items-start justify-center gap-6 sm:gap-4 xl:gap-5">
               <img
                 src={maison.images.post}
                 alt="Maison Fleur The Statement Edit Instagram post"
-                className="w-full max-w-[330px] sm:max-w-none sm:w-[270px] md:w-[300px] lg:w-[325px] h-auto object-contain shrink-0 block"
+                className="w-full max-w-[330px] sm:max-w-none sm:w-[45%] xl:w-[325px] h-auto object-contain shrink-0 block"
               />
+
               <img
                 src={maison.images.story}
                 id="stories"
                 alt="Maison Fleur Leather Burgundy Corset Top Instagram Story"
-                className="w-full max-w-[330px] rounded-2xl sm:max-w-none sm:w-[255px] md:w-[285px] lg:w-[310px] h-auto object-contain shrink-0 block sm:mt-[56px] lg:mt-[68px] scroll-mt-6"
+                className="w-full max-w-[330px] rounded-2xl sm:max-w-none sm:w-[45%] xl:w-[310px] h-auto object-contain shrink-0 block sm:mt-[56px] xl:mt-[68px] scroll-mt-6"
               />
             </div>
           </div>
@@ -226,7 +257,10 @@ export function ProjectsPage() {
       </section>
 
       {/* 3) ShopwithRitzy - Personal Brand */}
-      <section className="w-full bg-ritzy-shop py-12 sm:py-16 md:py-[72px] px-5 sm:px-10 md:px-[56px]" id="reels">
+      <section
+        className="w-full bg-ritzy-shop py-12 sm:py-16 md:py-[72px] px-5 sm:px-10 md:px-[56px]"
+        id="reels"
+      >
         <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_380px] gap-10 lg:gap-12 items-center">
           {/* Left Copy Column */}
           <div className="space-y-6 text-ritzy-burgundy font-sans text-[1.04rem] sm:text-[1.2rem] leading-[1.45]">
@@ -253,12 +287,19 @@ export function ProjectsPage() {
             </div>
 
             <p className="max-w-[680px]">
-              <span className="font-display font-bold italic text-black">My Work: </span>
+              <span className="font-display font-bold italic text-black">
+                My Work:{" "}
+              </span>
               {shop.myWork}
             </p>
 
             <div className="pt-4">
-              <PillButton href={SHOWCASE_LINKS.shopReels} variant="white" arrow size="lg">
+              <PillButton
+                href={SHOWCASE_LINKS.shopReels}
+                variant="white"
+                arrow
+                size="lg"
+              >
                 View More Reels
               </PillButton>
             </div>
@@ -271,13 +312,22 @@ export function ProjectsPage() {
                 <video
                   src={shop.reelVideo}
                   autoPlay
-                  muted
+                  muted={isMuted}
                   loop
                   playsInline
-                  alt="ShopwithRitzy vintage rotary telephone promotional Reel"
                   className="w-full h-full object-cover object-center"
                 />
+
+                {/* Mute / Unmute Button */}
+                <button
+                  onClick={() => setIsMuted(!isMuted)}
+                  className="absolute bottom-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-sm hover:bg-black/80 transition-all"
+                  aria-label={isMuted ? "Unmute video" : "Mute video"}
+                >
+                  {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                </button>
               </div>
+
               <div className="bg-white h-[54px] px-5 flex items-center justify-between text-black border-t border-black/10">
                 <Home className="w-6 h-6" strokeWidth={1.8} />
                 <Search className="w-6 h-6" strokeWidth={1.8} />
@@ -395,7 +445,10 @@ export function ProjectsPage() {
           </section>
 
           {/* 2) Documents & Reports */}
-          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)] gap-8 items-center scroll-mt-6" id="documents-reports">
+          <section
+            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)] gap-8 items-center scroll-mt-6"
+            id="documents-reports"
+          >
             <div>
               <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
                 {documents.title}
@@ -414,7 +467,10 @@ export function ProjectsPage() {
           </section>
 
           {/* 3) Resume & CV */}
-          <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,1fr)] gap-10 lg:gap-12 items-start scroll-mt-6" id="resume-cv">
+          <section
+            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(280px,1fr)] gap-10 lg:gap-12 items-start scroll-mt-6"
+            id="resume-cv"
+          >
             <div className="space-y-8">
               <div>
                 <h3 className="font-display font-bold text-ritzy-burgundy text-[1.7rem] sm:text-[2.1rem] md:text-[2.25rem]">
@@ -481,7 +537,7 @@ export function ProjectsPage() {
                   className="border-[3px] border-ritzy-border bg-ritzy-cream px-5 sm:px-8 py-7 sm:py-9 flex flex-col justify-between gap-9"
                 >
                   <div className="flex items-center gap-4 sm:gap-5">
-                    {card.icon === 'layers' ? (
+                    {card.icon === "layers" ? (
                       <LayersSolidIcon className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />
                     ) : (
                       <PaletteSolidIcon className="w-12 h-12 sm:w-14 sm:h-14 shrink-0" />

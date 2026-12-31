@@ -10,8 +10,8 @@ const TIMES_CONDENSED_BASE = {
 export function StudioRitzyLogo({ size = 'hero', className = '' }) {
   const sizes = {
     hero: {
-      script: 'text-[5.2rem] sm:text-[9.2rem] md:text-[11.2rem]',
-      serif: 'text-[3.1rem] sm:text-[5.5rem] md:text-[6.8rem]',
+      script: 'text-[4rem] sm:text-[6.8rem] md:text-[8.2rem]',
+      serif: 'text-[2.5rem] sm:text-[4.1rem] md:text-[5rem]',
       gap: 'ml-2 sm:ml-4 md:ml-5',
       sShift: 'mr-[0.01em]',
       rShift: 'mr-[0.01em]',

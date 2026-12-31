@@ -1,29 +1,71 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/portfolioData';
-import { StudioRitzyLogo } from './BrandMark';
-import { LoadingScreen } from './LoadingScreen';
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { NAV_LINKS } from "../data/portfolioData";
+import { StudioRitzyLogo } from "./BrandMark";
+import { LoadingScreen } from "./LoadingScreen";
+import { Footer } from "./Footer";
+import { ProjectsLoader } from "./ProjectsLoader";
+import { useScrollReveal } from "../hooks/useScrollReveal";
+import { useProjectsPreload } from "../hooks/useProjectsPreload";
 
 export function PageShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { loading, percent } = useProjectsPreload(pathname);
+  const isProjects = pathname === "/projects";
+  useScrollReveal(pathname, !loading);
 
   useEffect(() => {
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  const isHome = pathname === "/";
+
+  // Bottom of the page on Home, top on every other page
+  const navBar = (
+    <div
+      className={`w-full py-5 print:hidden ${
+        isProjects ? "bg-ritzy-lume" : "bg-ritzy-cream border-ritzy-blue"
+      } ${isHome ? "border-t px-4" : isProjects ? "pl-3 pr-14 sm:px-14" : "border-b px-14"}`}
+    >
+      <nav
+        aria-label="Page navigation"
+        className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
+      >
+        {NAV_LINKS.map((link) => {
+          const active = pathname === link.to;
+          return (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={`font-sans text-[0.78rem] sm:text-[0.84rem] tracking-[0.16em] uppercase transition-colors ${
+                active
+                  ? "text-ritzy-burgundy font-bold underline underline-offset-4 decoration-ritzy-border decoration-2"
+                  : "text-ritzy-burgundy/75 hover:text-ritzy-burgundy"
+              }`}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-ritzy-cream text-black relative overflow-x-clip">
       <LoadingScreen />
+      {loading && <ProjectsLoader percent={percent} />}
+
       {/* Unobtrusive navigation toggle — keeps top of every page true to reference screenshots */}
       <button
         type="button"
@@ -49,7 +91,11 @@ export function PageShell({ children }) {
           >
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-ritzy-blue">
-                <Link to="/" onClick={() => setMenuOpen(false)} className="inline-flex">
+                <Link
+                  to="/"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex"
+                >
                   <StudioRitzyLogo size="nav" />
                 </Link>
                 <button
@@ -62,7 +108,10 @@ export function PageShell({ children }) {
                 </button>
               </div>
 
-              <nav className="mt-8 flex flex-col gap-3" aria-label="Main navigation">
+              <nav
+                className="mt-8 flex flex-col gap-3"
+                aria-label="Main navigation"
+              >
                 {NAV_LINKS.map((link) => {
                   const active = pathname === link.to;
                   return (
@@ -71,8 +120,8 @@ export function PageShell({ children }) {
                       to={link.to}
                       className={`px-5 py-3 rounded-full font-sans text-[1.02rem] tracking-[0.12em] uppercase transition-colors border ${
                         active
-                          ? 'bg-ritzy-blue border-ritzy-burgundy text-ritzy-burgundy font-bold'
-                          : 'bg-transparent border-transparent text-ritzy-burgundy hover:bg-ritzy-blue/60'
+                          ? "bg-ritzy-blue border-ritzy-burgundy text-ritzy-burgundy font-bold"
+                          : "bg-transparent border-transparent text-ritzy-burgundy hover:bg-ritzy-blue/60"
                       }`}
                     >
                       {link.label}
@@ -91,33 +140,15 @@ export function PageShell({ children }) {
         </div>
       )}
 
+      {!isHome && navBar}
+
       {/* Main page content */}
       <main className="flex-1 w-full">{children}</main>
 
-      {/* Subtle footer navigation bar preserving visual harmony */}
-      <footer className="w-full bg-ritzy-cream border-t border-ritzy-blue py-5 px-4 print:hidden">
-        <nav
-          aria-label="Footer navigation"
-          className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-center gap-x-8 gap-y-2"
-        >
-          {NAV_LINKS.map((link) => {
-            const active = pathname === link.to;
-            return (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`font-sans text-[0.78rem] sm:text-[0.84rem] tracking-[0.16em] uppercase transition-colors ${
-                  active
-                    ? 'text-ritzy-burgundy font-bold underline underline-offset-4 decoration-ritzy-border decoration-2'
-                    : 'text-ritzy-burgundy/75 hover:text-ritzy-burgundy'
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-      </footer>
+      {isHome && navBar}
+
+      {/* Home already has the page links just above */}
+      <Footer showLinks={!isHome} />
     </div>
   );
 }

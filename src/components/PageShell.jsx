@@ -8,6 +8,7 @@ import { Footer } from "./Footer";
 import { ProjectsLoader } from "./ProjectsLoader";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useProjectsPreload } from "../hooks/useProjectsPreload";
+import { CursorTrail } from './CursorTrail';
 
 export function PageShell({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,7 +66,7 @@ export function PageShell({ children }) {
     <div className="min-h-screen flex flex-col bg-ritzy-cream text-black relative overflow-x-clip">
       <LoadingScreen />
       {loading && <ProjectsLoader percent={percent} />}
-
+      <CursorTrail />
       {/* Unobtrusive navigation toggle — keeps top of every page true to reference screenshots */}
       <button
         type="button"
